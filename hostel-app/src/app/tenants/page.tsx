@@ -120,16 +120,13 @@ export default function TenantsPage() {
 
   const exportToCSV = () => {
     const csv = [
-      ['Tenant ID', 'Name', 'Phone', 'Aadhaar', 'Join Date', 'Room Type', 'Room Number', 'Bed Number'],
+      ['Tenant ID', 'Name', 'Phone', 'Aadhaar', 'Join Date'],
       ...filteredTenants.map(tenant => [
         tenant.tenant_id.toString(),
         tenant.name,
         formatPhoneNumber(tenant.phone),
         formatAadhaar(tenant.aadhaar),
-        formatDate(tenant.join_date),
-        tenant.room_type || 'N/A',
-        tenant.room_number?.toString() || 'N/A',
-        tenant.bed_number?.toString() || 'N/A'
+        formatDate(tenant.join_date)
       ])
     ].map(row => row.join(',')).join('\n');
 
@@ -175,7 +172,7 @@ export default function TenantsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Tenant Management</h1>
+            <h1 className="text-3xl font-bold text-white">Tenant Management</h1>
             <p className="text-gray-600">Manage hostel tenants and their information</p>
           </div>
           <Button onClick={handleCreateTenant}>

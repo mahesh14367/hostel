@@ -147,7 +147,7 @@ export default function AnalyticsPage() {
   const renderOverviewTab = () => (
     <div className="space-y-6">
       {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <StatsCard
           title="Total Revenue"
           value={formatCurrency(comprehensiveData?.total_revenue || 0)}
@@ -157,7 +157,7 @@ export default function AnalyticsPage() {
         />
         <StatsCard
           title="Occupancy Rate"
-          value={`${typeof comprehensiveData?.overall_occupancy_rate === 'number' ? comprehensiveData.overall_occupancy_rate.toFixed(1) : 0}%`}
+          value={`${typeof comprehensiveData?.overall_occupancy_rate === 'number' ? comprehensiveData.overall_occupancy_rate : 0}%`}
           description="Current occupancy"
           icon={Building}
           trend={{ value: 5, direction: 'up' }}
@@ -179,13 +179,14 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <OccupancyChart
           data={occupancyData.map(item => ({
-            name: item.room_type,
-            value: item.occupancy_rate,
-            color: item.occupancy_rate > 80 ? '#10b981' : item.occupancy_rate > 60 ? '#3b82f6' : '#f59e0b',
-            count: item.occupied_beds,
+            room_type: item.room_type,
+            total_beds: item.total_beds,
+            occupied_beds: item.occupied_beds,
+            available_beds: item.available_beds,
+            occupancy_rate: item.occupancy_rate,
           }))}
           description="Occupancy rate by room type"
         />
@@ -204,23 +205,30 @@ export default function AnalyticsPage() {
 
   const renderViewsTab = () => (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Tenant Details View */}
-        <Card>
-          <CardHeader>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
             <div className="flex items-center justify-between">
-              <CardTitle>Tenant Details</CardTitle>
+              <CardTitle className="text-foreground">Tenant Details</CardTitle>
               <Button 
                 variant="outline" 
                 size="sm"
                 onClick={() => exportData(tenantDetails, 'tenant-details.csv')}
+                className="bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-800/60"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-4 w-4 text-blue-600 dark:text-blue-300" />
               </Button>
             </div>
-            <CardDescription>Comprehensive tenant information</CardDescription>
+            <CardDescription className="text-muted-foreground">Comprehensive tenant information</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="max-h-64 overflow-y-auto">
               <Table>
                 <TableHeader>
@@ -234,10 +242,10 @@ export default function AnalyticsPage() {
                 <TableBody>
                   {tenantDetails.slice(0, 5).map((tenant) => (
                     <TableRow key={tenant.tenant_id}>
-                      <TableCell className="font-medium">{tenant.name}</TableCell>
-                      <TableCell>{tenant.room_type}</TableCell>
-                      <TableCell>{formatCurrency(tenant.rent)}</TableCell>
-                      <TableCell>{tenant.total_payments}</TableCell>
+                      <TableCell className="font-medium text-foreground">{tenant.name}</TableCell>
+                      <TableCell className="text-foreground">{tenant.room_type}</TableCell>
+                      <TableCell className="text-foreground">{formatCurrency(tenant.rent)}</TableCell>
+                      <TableCell className="text-foreground">{tenant.total_payments}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -247,33 +255,39 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Financial Dashboard View */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Financial Dashboard</CardTitle>
-            <CardDescription>Key financial metrics</CardDescription>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Financial Dashboard</CardTitle>
+            <CardDescription className="text-muted-foreground">Key financial metrics</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {financialDashboard && (
               <div className="space-y-4">
                 <div className="flex justify-between">
-                  <span>Total Revenue:</span>
-                  <span className="font-bold">{formatCurrency(financialDashboard.total_revenue)}</span>
+                  <span className="text-foreground">Total Revenue:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(financialDashboard.total_revenue)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Monthly Revenue:</span>
-                  <span className="font-bold">{formatCurrency(financialDashboard.monthly_revenue)}</span>
+                  <span className="text-foreground">Monthly Revenue:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(financialDashboard.monthly_revenue)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Occupancy Rate:</span>
-                  <span className="font-bold">{financialDashboard.occupancy_rate.toFixed(1)}%</span>
+                  <span className="text-foreground">Occupancy Rate:</span>
+                  <span className="font-bold text-foreground">{financialDashboard.occupancy_rate}%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Average Rent:</span>
-                  <span className="font-bold">{formatCurrency(financialDashboard.average_rent)}</span>
+                  <span className="text-foreground">Average Rent:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(financialDashboard.average_rent)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Revenue Growth:</span>
-                  <span className="font-bold text-green-600">+{financialDashboard.revenue_growth.toFixed(1)}%</span>
+                  <span className="text-foreground">Revenue Growth:</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">+{financialDashboard.revenue_growth}%</span>
                 </div>
               </div>
             )}
@@ -285,14 +299,20 @@ export default function AnalyticsPage() {
 
   const renderSubqueriesTab = () => (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Above Average Rent */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Tenants with Above Average Rent</CardTitle>
-            <CardDescription>Tenants paying more than average rent</CardDescription>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Tenants with Above Average Rent</CardTitle>
+            <CardDescription className="text-muted-foreground">Tenants paying more than average rent</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="max-h-64 overflow-y-auto">
               <Table>
                 <TableHeader>
@@ -305,9 +325,9 @@ export default function AnalyticsPage() {
                 <TableBody>
                   {aboveAverageRent.slice(0, 5).map((tenant, index) => (
                     <TableRow key={index}>
-                      <TableCell className="font-medium">{tenant.name}</TableCell>
-                      <TableCell>{tenant.room_type}</TableCell>
-                      <TableCell>{formatCurrency(tenant.rent)}</TableCell>
+                      <TableCell className="font-medium text-foreground">{tenant.name}</TableCell>
+                      <TableCell className="text-foreground">{tenant.room_type}</TableCell>
+                      <TableCell className="text-foreground">{formatCurrency(tenant.rent)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -317,12 +337,18 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Payment Issues */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Tenants with Payment Issues</CardTitle>
-            <CardDescription>Tenants with pending or failed payments</CardDescription>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Tenants with Payment Issues</CardTitle>
+            <CardDescription className="text-muted-foreground">Tenants with pending or failed payments</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="max-h-64 overflow-y-auto">
               <Table>
                 <TableHeader>
@@ -335,11 +361,13 @@ export default function AnalyticsPage() {
                 <TableBody>
                   {paymentIssues.slice(0, 5).map((tenant, index) => (
                     <TableRow key={index}>
-                      <TableCell className="font-medium">{tenant.name}</TableCell>
-                      <TableCell>{formatCurrency(tenant.pending_amount)}</TableCell>
+                      <TableCell className="font-medium text-foreground">{tenant.name}</TableCell>
+                      <TableCell className="text-foreground">{formatCurrency(tenant.pending_amount)}</TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs ${
-                          tenant.status === 'critical' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
+                          tenant.status === 'critical' 
+                            ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' 
+                            : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300'
                         }`}>
                           {tenant.status}
                         </span>
@@ -357,12 +385,18 @@ export default function AnalyticsPage() {
 
   const renderProceduresTab = () => (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Stored Procedures</CardTitle>
-          <CardDescription>Execute database stored procedures</CardDescription>
+      <Card className="relative overflow-hidden border-0">
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+        
+        {/* Decorative accent */}
+        <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+        
+        <CardHeader className="relative z-10">
+          <CardTitle className="text-foreground">Stored Procedures</CardTitle>
+          <CardDescription className="text-muted-foreground">Execute database stored procedures</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Button 
               onClick={async () => {
@@ -373,6 +407,7 @@ export default function AnalyticsPage() {
                   toast.error(error.message);
                 }
               }}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
             >
               Process Monthly Rent
             </Button>
@@ -386,6 +421,7 @@ export default function AnalyticsPage() {
                   toast.error(error.message);
                 }
               }}
+              className="bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-800/60"
             >
               Process Pending Payments
             </Button>
@@ -399,25 +435,34 @@ export default function AnalyticsPage() {
                   toast.error(error.message);
                 }
               }}
+              className="bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-800/60"
             >
               Update Room Status
             </Button>
-          </div>
-        </CardContent>
-      </Card>
+          </div>\n        </CardContent>\n      </Card>
     </div>
   );
 
   const renderAdvancedTab = () => (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         {/* Problematic Accounts */}
-        <Card>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Problematic Accounts</CardTitle>
+            <CardDescription className="text-muted-foreground">Tenants requiring attention</CardDescription>
+          </CardHeader>
+          <CardContent className="relative z-10">
           <CardHeader>
             <CardTitle>Problematic Accounts</CardTitle>
             <CardDescription>Tenants requiring attention</CardDescription>
           </CardHeader>
-          <CardContent>
             <div className="max-h-64 overflow-y-auto">
               <Table>
                 <TableHeader>
@@ -430,13 +475,13 @@ export default function AnalyticsPage() {
                 <TableBody>
                   {problematicAccounts.slice(0, 5).map((account, index) => (
                     <TableRow key={index}>
-                      <TableCell className="font-medium">{account.name}</TableCell>
-                      <TableCell>{account.issue_count}</TableCell>
+                      <TableCell className="font-medium text-foreground">{account.name}</TableCell>
+                      <TableCell className="text-foreground">{account.issue_count}</TableCell>
                       <TableCell>
                         <span className={`px-2 py-1 rounded-full text-xs ${
-                          account.risk_score > 80 ? 'bg-red-100 text-red-800' : 
-                          account.risk_score > 60 ? 'bg-yellow-100 text-yellow-800' : 
-                          'bg-green-100 text-green-800'
+                          account.risk_score > 80 ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300' : 
+                          account.risk_score > 60 ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300' : 
+                          'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
                         }`}>
                           {account.risk_score}
                         </span>
@@ -450,29 +495,35 @@ export default function AnalyticsPage() {
         </Card>
 
         {/* Revenue Projection */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Revenue Projection</CardTitle>
-            <CardDescription>Next 6 months forecast</CardDescription>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Revenue Projection</CardTitle>
+            <CardDescription className="text-muted-foreground">Next 6 months forecast</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {revenueProjection && (
               <div className="space-y-4">
                 <div className="flex justify-between">
-                  <span>Current Month:</span>
-                  <span className="font-bold">{formatCurrency(revenueProjection.current_month)}</span>
+                  <span className="text-foreground">Current Month:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(revenueProjection.current_month)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Projected Next Month:</span>
-                  <span className="font-bold">{formatCurrency(revenueProjection.next_month)}</span>
+                  <span className="text-foreground">Projected Next Month:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(revenueProjection.next_month)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Quarterly Projection:</span>
-                  <span className="font-bold">{formatCurrency(revenueProjection.quarterly_projection)}</span>
+                  <span className="text-foreground">Quarterly Projection:</span>
+                  <span className="font-bold text-foreground">{formatCurrency(revenueProjection.quarterly_projection)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Growth Rate:</span>
-                  <span className="font-bold text-green-600">+{revenueProjection.growth_rate.toFixed(1)}%</span>
+                  <span className="text-foreground">Growth Rate:</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">+{revenueProjection.growth_rate}%</span>
                 </div>
               </div>
             )}

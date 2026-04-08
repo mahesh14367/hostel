@@ -192,7 +192,7 @@ export default function ComplaintsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Complaint Management</h1>
+            <h1 className="text-3xl font-bold text-white">Complaint Management</h1>
             <p className="text-gray-600">Track and resolve tenant complaints</p>
           </div>
           <Button onClick={handleCreateComplaint}>

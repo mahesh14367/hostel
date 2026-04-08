@@ -151,19 +151,19 @@ export default function BedsPage() {
     return (
       <MainLayout>
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900">
+          <div className="flex items-center justify-between mb-8">
+          <div>
+            <h1 className="text-3xl font-bold text-foreground">
                 {editingBed ? 'Edit Bed' : 'Add New Bed'}
               </h1>
-              <p className="text-gray-600">
+              <p className="text-muted-foreground mt-2">
                 {editingBed ? 'Update bed information' : 'Create a new bed in the hostel'}
               </p>
-            </div>
-            <Button variant="outline" onClick={handleFormCancel}>
+          </div>
+          <Button variant="outline" onClick={handleFormCancel} className="bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-800/60">
               Back to Beds
             </Button>
-          </div>
+        </div>
           <BedForm
             bed={editingBed || undefined}
             onSuccess={handleFormSuccess}
@@ -176,79 +176,111 @@ export default function BedsPage() {
 
   return (
     <MainLayout>
-      <div className="space-y-6">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Bed Management</h1>
-            <p className="text-gray-600">Manage hostel beds and their allocation</p>
+            <h1 className="text-3xl font-bold text-foreground">Bed Management</h1>
+            <p className="text-muted-foreground mt-2">Manage hostel beds and their allocation</p>
           </div>
-          <Button onClick={handleCreateBed}>
+          <Button onClick={handleCreateBed} className="bg-blue-600 hover:bg-blue-700 text-white">
             <Plus className="mr-2 h-4 w-4" />
             Add Bed
           </Button>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Beds</CardTitle>
-              <BedIcon className="h-4 w-4 text-gray-600" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total Beds</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <BedIcon className="h-4 w-4 text-blue-600 dark:text-blue-300" />
+              </div>
             </CardHeader>
-            <CardContent>
+            <CardContent className="relative z-10">
               <div className="text-2xl font-bold">{beds.length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Available</CardTitle>
-              <div className="h-4 w-4 bg-green-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-green-600">
-                {beds.filter(b => b.status === 'available').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Available</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-emerald-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{beds.filter(b => b.status === 'available').length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Occupied</CardTitle>
-              <div className="h-4 w-4 bg-red-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-red-600">
-                {beds.filter(b => b.status === 'occupied').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Occupied</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-red-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{beds.filter(b => b.status === 'occupied').length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Maintenance</CardTitle>
-              <div className="h-4 w-4 bg-yellow-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-yellow-600">
-                {beds.filter(b => b.status === 'maintenance').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Maintenance</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-amber-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{beds.filter(b => b.status === 'maintenance').length}</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Filters and Search */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Filters</CardTitle>
+        <Card className="relative overflow-hidden border-0 mb-8">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Filters</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     placeholder="Search beds..."
                     onChange={(e) => debouncedSearch(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 bg-background/50 border-border"
                   />
                 </div>
               </div>
@@ -256,7 +288,7 @@ export default function BedsPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="px-3 py-2 border border-border rounded-md bg-background/50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-foreground"
                 >
                   <option value="all">All Status</option>
                   <option value="available">Available</option>
@@ -266,7 +298,7 @@ export default function BedsPage() {
                 <select
                   value={roomFilter}
                   onChange={(e) => setRoomFilter(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="px-3 py-2 border border-border rounded-md bg-background/50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-foreground"
                 >
                   <option value="all">All Rooms</option>
                   {rooms.map((room) => (
@@ -275,8 +307,8 @@ export default function BedsPage() {
                     </option>
                   ))}
                 </select>
-                <Button variant="outline" onClick={exportToCSV}>
-                  <Download className="mr-2 h-4 w-4" />
+                <Button variant="outline" onClick={exportToCSV} className="bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm border-blue-200 dark:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-800/60">
+                  <Download className="mr-2 h-4 w-4 text-blue-600 dark:text-blue-300" />
                   Export
                 </Button>
               </div>
@@ -285,21 +317,27 @@ export default function BedsPage() {
         </Card>
 
         {/* Beds Table */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Beds ({filteredBeds.length})</CardTitle>
-            <CardDescription>Manage your hostel beds</CardDescription>
+        <Card className="relative overflow-hidden border-0">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Beds ({filteredBeds.length})</CardTitle>
+            <CardDescription className="text-muted-foreground">Manage your hostel beds</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             {loading ? (
               <div className="flex items-center justify-center h-64">
                 <LoadingSpinner size="lg" />
               </div>
             ) : filteredBeds.length === 0 ? (
               <div className="text-center py-12">
-                <BedIcon className="mx-auto h-12 w-12 text-gray-400" />
-                <h3 className="mt-2 text-sm font-medium text-gray-900">No beds found</h3>
-                <p className="mt-1 text-sm text-gray-500">
+                <BedIcon className="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 className="mt-2 text-sm font-medium text-foreground">No beds found</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
                   {searchTerm || statusFilter !== 'all' || roomFilter !== 'all' 
                     ? 'Try adjusting your filters' 
                     : 'Get started by adding your first bed'}

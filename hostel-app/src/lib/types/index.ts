@@ -42,8 +42,8 @@ export interface Tenant {
   aadhaar: string;
   join_date: string;
   bed_id: number;
-  bed_number?: number;
   room_type?: string;
+  bed_number?: number;
   room_number?: number;
 }
 
@@ -82,7 +82,7 @@ export interface OccupancyRate {
   total_beds: number;
   occupied_beds: number;
   available_beds: number;
-  occupancy_rate: number;
+  occupancy_rate: string;
 }
 
 export interface RevenueSummary {

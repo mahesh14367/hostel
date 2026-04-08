@@ -19,7 +19,7 @@ import {
   AlertTriangle,
   CheckCircle
 } from 'lucide-react';
-import { analyticsService } from '@/lib/api/services';
+import { analyticsService, complaintService } from '@/lib/api/services';
 import { ComprehensiveAnalytics, OccupancyRate, RevenueSummary } from '@/lib/types';
 import { formatCurrency, calculatePercentage } from '@/lib/utils';
 
@@ -27,6 +27,10 @@ export default function Dashboard() {
   const [comprehensiveData, setComprehensiveData] = useState<ComprehensiveAnalytics | null>(null);
   const [occupancyData, setOccupancyData] = useState<OccupancyRate[]>([]);
   const [revenueData, setRevenueData] = useState<RevenueSummary[]>([]);
+  const [complaints, setComplaints] = useState<any[]>([]);
+  const [pendingComplaints, setPendingComplaints] = useState<any[]>([]);
+  const [resolvedComplaints, setResolvedComplaints] = useState<any[]>([]);
+  const [inProgressComplaints, setInProgressComplaints] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,15 +38,27 @@ export default function Dashboard() {
     const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const [comprehensive, occupancy, revenue] = await Promise.all([
+        const [comprehensive, occupancy, revenue, Complaints] = await Promise.all([
           analyticsService.getComprehensive(),
           analyticsService.getOccupancyRate(),
           analyticsService.getRevenueSummary(),
+          complaintService.getAll(),
         ]);
+
 
         setComprehensiveData(comprehensive.data);
         setOccupancyData(occupancy.data);
         setRevenueData(revenue.data);
+        setComplaints(Complaints.data);
+        
+        // Filter complaints by status
+        setPendingComplaints(Complaints.data.filter((c: any) => c.status === 'Pending'));
+        setResolvedComplaints(Complaints.data.filter((c: any) => c.status === 'Resolved'));
+        setInProgressComplaints(Complaints.data.filter((c: any) => c.status === 'In Progress'));
+
+        console.log(pendingComplaints);
+        console.log(resolvedComplaints);
+        console.log(inProgressComplaints);
       } catch (err: any) {
         setError(err.message || 'Failed to load dashboard data');
       } finally {
@@ -84,14 +100,7 @@ export default function Dashboard() {
     );
   }
 
-  // Prepare chart data
-  const occupancyChartData = occupancyData.map(item => ({
-    name: item.room_type,
-    value: item.occupancy_rate,
-    color: item.occupancy_rate > 80 ? '#10b981' : item.occupancy_rate > 60 ? '#3b82f6' : '#f59e0b',
-    count: item.occupied_beds,
-  }));
-
+  
   const revenueChartData = revenueData.slice(-6).map(item => ({
     month: new Date(item.month).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
     completed: item.completed_amount,
@@ -122,7 +131,7 @@ export default function Dashboard() {
           />
           <StatsCard
             title="Occupancy Rate"
-            value={`${typeof comprehensiveData?.overall_occupancy_rate === 'number' ? comprehensiveData.overall_occupancy_rate.toFixed(1) : 0}%`}
+            value={`${typeof comprehensiveData?.overall_occupancy_rate? comprehensiveData.overall_occupancy_rate: 0}%`}
             description={`${comprehensiveData.occupied_beds} of ${comprehensiveData.total_beds} beds occupied`}
             icon={Bed}
             trend={{
@@ -155,7 +164,7 @@ export default function Dashboard() {
         {/* Charts Row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           <OccupancyChart
-            data={occupancyChartData}
+            data={occupancyData}
             description="Occupancy rate by room type"
           />
           <RevenueChart
@@ -204,7 +213,7 @@ export default function Dashboard() {
             <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
             
             {/* Decorative accent */}
-            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent [00000000-6rounded-bl-full" />
             
             <CardHeader className="relative z-10">
               <CardTitle className="text-foreground">Recent Complaints</CardTitle>
@@ -215,21 +224,21 @@ export default function Dashboard() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-300 mr-2" />
-                    <span className="text-sm text-foreground">Water leakage in Room 101</span>
+                    <span className="text-sm text-foreground">{pendingComplaints[0]?.description}</span>
                   </div>
                   <Badge variant="warning">Pending</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-300 mr-2" />
-                    <span className="text-sm text-foreground">WiFi not working</span>
+                    <span className="text-sm text-foreground">{inProgressComplaints[0]?.description}</span>
                   </div>
                   <Badge variant="secondary">In Progress</Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
                     <MessageSquare className="h-4 w-4 text-blue-600 dark:text-blue-300 mr-2" />
-                    <span className="text-sm text-foreground">AC repair needed</span>
+                    <span className="text-sm text-foreground">{resolvedComplaints[0]?.description}</span>
                   </div>
                   <Badge variant="success">Resolved</Badge>
                 </div>
