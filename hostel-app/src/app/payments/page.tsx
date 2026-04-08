@@ -196,7 +196,7 @@ export default function PaymentsPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Payment Management</h1>
+            <h1 className="text-3xl font-bold text-white">Payment Management</h1>
             <p className="text-gray-600">Track and manage tenant payments</p>
           </div>
           <Button onClick={handleCreatePayment}>

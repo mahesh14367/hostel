@@ -3,31 +3,51 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
+interface RoomOccupancyData {
+  room_type: string;
+  total_beds: number;
+  occupied_beds: number;
+  available_beds: number;
+  occupancy_rate: string;
+}
+
 interface OccupancyData {
   name: string;
   value: number;
   color: string;
+  count: number;
 }
 
 interface OccupancyChartProps {
-  data: OccupancyData[];
+  data: RoomOccupancyData[];
   title?: string;
   description?: string;
 }
 
-const COLORS = {
-  occupied: '#10b981',
-  available: '#3b82f6',
-  maintenance: '#f59e0b',
+const ROOM_COLORS = {
+  'Single': '#3b82f6',
+  'Double': '#10b981', 
+  'Triple': '#f59e0b',
+  'Quad': '#ef4444',
+  'Deluxe': '#8b5cf6',
 };
 
 export function OccupancyChart({ data, title = "Occupancy Rate", description }: OccupancyChartProps) {
+  // Transform room occupancy data to chart format
+  const chartData: OccupancyData[] = data.map(room => ({
+    name: room.room_type,
+    value: parseFloat(room.occupancy_rate),
+    color: ROOM_COLORS[room.room_type as keyof typeof ROOM_COLORS] || '#6b7280',
+    count: room.occupied_beds
+  }));
+
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
+      const roomData = data.find(r => r.room_type === payload[0].name);
       return (
         <div className="bg-card p-3 border border-border rounded-lg shadow-lg backdrop-blur-sm">
           <p className="text-sm font-medium text-foreground">{`${payload[0].name}: ${payload[0].value}%`}</p>
-          <p className="text-xs text-muted-foreground">{`${payload[0].payload.count} beds`}</p>
+          <p className="text-xs text-muted-foreground">{`${roomData?.occupied_beds} of ${roomData?.total_beds} beds occupied`}</p>
         </div>
       );
     }
@@ -50,7 +70,7 @@ export function OccupancyChart({ data, title = "Occupancy Rate", description }: 
         <ResponsiveContainer width="100%" height={300}>
           <PieChart>
             <Pie
-              data={data}
+              data={chartData}
               cx="50%"
               cy="50%"
               labelLine={false}
@@ -59,7 +79,7 @@ export function OccupancyChart({ data, title = "Occupancy Rate", description }: 
               fill="#8884d8"
               dataKey="value"
             >
-              {data.map((entry, index) => (
+              {chartData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
               ))}
             </Pie>

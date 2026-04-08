@@ -170,7 +170,7 @@ export default function FoodMenuPage() {
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Food Menu Management</h1>
+            <h1 className="text-3xl font-bold text-white">Food Menu Management</h1>
             <p className="text-gray-600">Manage weekly meal plans for hostel residents</p>
           </div>
           <Button onClick={handleCreateFoodMenu}>

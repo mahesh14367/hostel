@@ -165,72 +165,104 @@ export default function RoomsPage() {
             <h1 className="text-3xl font-bold text-foreground">Room Management</h1>
             <p className="text-muted-foreground mt-2">Manage hostel rooms and their details</p>
           </div>
-          <Button onClick={handleCreateRoom}>
+          <Button onClick={handleCreateRoom} className="bg-blue-600 hover:bg-blue-700 text-white">
             <Plus className="mr-2 h-4 w-4" />
             Add Room
           </Button>
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Rooms</CardTitle>
-              <Building className="h-4 w-4 text-gray-600" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Total Rooms</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <Building className="h-4 w-4 text-blue-600 dark:text-blue-300" />
+              </div>
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">{rooms.length}</div>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{rooms.length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Available</CardTitle>
-              <div className="h-4 w-4 bg-green-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-green-600">
-                {rooms.filter(r => r.status === 'available').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Available</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-emerald-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{rooms.filter(r => r.status === 'available').length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Occupied</CardTitle>
-              <div className="h-4 w-4 bg-red-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-red-600">
-                {rooms.filter(r => r.status === 'occupied').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Occupied</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-red-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{rooms.filter(r => r.status === 'occupied').length}</div>
             </CardContent>
           </Card>
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Maintenance</CardTitle>
-              <div className="h-4 w-4 bg-yellow-500 rounded-full"></div>
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold text-yellow-600">
-                {rooms.filter(r => r.status === 'maintenance').length}
+          <Card className="relative overflow-hidden border-0">
+            {/* Background gradient */}
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+            
+            {/* Decorative accent */}
+            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+            
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 relative z-10">
+              <CardTitle className="text-sm font-medium text-muted-foreground">Maintenance</CardTitle>
+              <div className="p-2 rounded-lg bg-white/60 dark:bg-blue-800/40 backdrop-blur-sm">
+                <div className="h-4 w-4 bg-amber-500 rounded-full"></div>
               </div>
+            </CardHeader>
+            <CardContent className="relative z-10">
+              <div className="text-2xl font-bold text-foreground">{rooms.filter(r => r.status === 'maintenance').length}</div>
             </CardContent>
           </Card>
         </div>
 
         {/* Filters and Search */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Filters</CardTitle>
+        <Card className="relative overflow-hidden border-0 mb-8">
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/30" />
+          
+          {/* Decorative accent */}
+          <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-blue-200/50 to-transparent rounded-bl-full" />
+          
+          <CardHeader className="relative z-10">
+            <CardTitle className="text-foreground">Filters</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="relative z-10">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
                   <Input
                     placeholder="Search rooms..."
                     onChange={(e) => debouncedSearch(e.target.value)}
-                    className="pl-10"
+                    className="pl-10 bg-background/50 border-border"
                   />
                 </div>
               </div>
